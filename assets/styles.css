@@ -1739,20 +1739,176 @@ footer{view-transition-name:mt-foot}
 }
 
 
-/* === szary tekst dociągnięty do czytelności (WCAG 4.5 na wszystkich tłach) === */
-:root{--muted:#6D6467;}
+/* ============================================================
+   PALETA MARKI (27.08.2026, ustalenia z prezentacji u klientki):
+   biel + beż, akcenty CZARNE i ZŁOTE. Marka jedzie na czerni ze złotym
+   pyłem — logo, cennik drukowany, okładka FB — więc tło schodzi w kremowy
+   beż, czerń bierze CTA i sekcje ciemne, złoto zostaje akcentem
+   typograficznym (eyebrow, hairline, numerały). Poprzedni morski #2D7A7F
+   wycofany: nie miał nic wspólnego z identyfikacją.
+   Kontrasty policzone: złoto #8A6B23 na #FCFAF6 = 4,8:1; biel na złocie 5,0:1;
+   złoto jasne #C9A227 na czerni #141109 = 7,8:1.
+   ============================================================ */
+:root{
+  --paper:#FCFAF6;
+  --paper-2:#F1E8DB;
+  --paper-3:#F1E8DB;
+  --ink:#17140F;
+  --ink-soft:#3B342A;
+  --muted:#6B6156;
+  --line:rgba(23,20,15,.14);
+  --accent:#8A6B23;
+  --accent-d:#6F5518;
+  --accent-soft:rgba(138,107,35,.10);
+  --accent-text:#6F5518;
+  --gold:#C9A227;
+  --dark:#141109;
+}
 
-/* === akcent-tekst: --accent zostaje żywy (#A85A6B, 4.54:1 na #FBF7F4), litera na jasnym tle bierze #8A4456 === */
-:root{--accent-text:#8A4456;}
-.btn-accent{color:#fff}
+/* CTA i sticky-bar na CZERNI, nie na złocie: złoty przycisk na beżu robi się mulisty,
+   a czerń to kolor, w którym marka jest rozpoznawalna. Złoto zostaje w typografii. */
+.btn-accent{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-accent:hover{background:#000;border-color:#000;color:#fff}
 .nav .nav-links a.btn-accent{color:#fff}
 .btn-accent[data-accent-d],.cta-d .btn-accent{color:#fff}
+.sticky-reserve .sr-book{background:var(--ink);color:#fff}
+/* pasek górny ma własny, mocniejszy zapis CTA (0,3,1) — trzeba go przebić tą samą wagą,
+   inaczej przycisk zostaje złoty z ciemnym napisem (3,6:1, poniżej progu WCAG). */
+.nav .nav-links a.btn-accent{background:var(--ink);border-color:var(--ink);color:#fff}
+.nav .nav-links a.btn-accent:hover{background:#000;border-color:#000;color:#fff;filter:none}
 
-/* === rozróżnienie palety: morski głęboki (odtworzona z rejestru) ===
-   Blokada powtórzeń (13.08.2026): ten sam odcień nie idzie do kolejnych
-   klientów pod rząd. Wybór zapisany w palety-uzyte.json, więc przebudowa
-   tego dema odtworzy DOKŁADNIE ten kolor. */
-:root{--accent:#2D7A7F;--accent-d:#10666B;--accent-soft:rgba(45,122,127,.10);--gold:#2D7A7F;}
-.btn-accent{color:#fff}
-.nav .nav-links a.btn-accent{color:#fff}
-.btn-accent[data-accent-d],.cta-d .btn-accent{color:#fff}
+/* Na czerni złoto głębokie schodzi do 3,8:1 — eyebrow bierze tam złoto jasne. */
+.cta .eyebrow, footer .eyebrow{color:var(--gold)}
+.cta .eyebrow::before, footer .eyebrow::before{background:var(--gold)}
+.cta .btn-light{background:#fff;color:var(--ink)}
+.foot-credit{color:var(--gold)}
+
+/* Hairline nad blokiem cennika/kroków w złocie — jedyny element, w którym złoto
+   występuje jako płaszczyzna, więc kontrast tekstu go nie dotyczy. */
+.ryt-step{border-top-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.menu-cat{border-top-color:var(--accent)}
+
+/* ============================================================
+   MODUŁY DODANE 27.08.2026 (ustalenia z prezentacji u klientki):
+   • DUO — biznes jedzie pod jedną marką, ale w dwóch rękach: rzęsy i brwi
+     robi Edyta, paznokcie siostra. Usługi, cennik i kontakt idą osobno.
+   • ROLKI — materiały wideo z Instagrama, pion 9:16.
+   • CENNIK — realne stawki z cennika drukowanego: lista „nazwa … cena"
+     plus tabela metod stylizacji rzęs (jedyne miejsce z siatką).
+   • SZKOLENIA — osobna podstrona pod wysyłkę linkiem zamiast ulotki.
+   ============================================================ */
+
+/* --- placeholder na dane, których jeszcze nie mamy od klientki --- */
+.ph{color:var(--accent-d);font-style:italic;white-space:nowrap;
+  border-bottom:1px dashed color-mix(in srgb,var(--accent) 55%,transparent)}
+
+/* --- DUO: dwie specjalistki --- */
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3.5vw,3rem);margin-top:var(--space-8)}
+.duo-card{min-width:0;display:flex;flex-direction:column;gap:var(--space-5);background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;padding:var(--space-6);height:100%}
+.duo-foto{margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--paper-2)}
+.duo-foto img{width:100%;height:100%;object-fit:cover}
+/* wariant bez zdjęcia: klientka ma dosłać portrety obu pań */
+.duo-foto.brak{display:grid;place-items:center;text-align:center;padding:var(--space-5);
+  border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.duo-foto.brak span{display:block;font-size:var(--text-sm);color:var(--muted);letter-spacing:.04em;line-height:1.5}
+.duo-foto.brak svg{display:block;color:var(--accent);opacity:.5;margin:0 auto var(--space-3)}
+.duo-rola{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-d);margin-bottom:var(--space-2)}
+.duo-imie{font-family:var(--font-display);font-weight:500;font-size:clamp(1.35rem,2.2vw,1.75rem);
+  letter-spacing:-.01em;line-height:1.15}
+.duo-card>p{color:var(--ink-soft);font-size:var(--text-base);line-height:1.6}
+.duo-lista{list-style:none;display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto}
+.duo-lista li{position:relative;padding-left:var(--space-5);color:var(--ink-soft);font-size:var(--text-base)}
+.duo-lista li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:1px;background:var(--accent)}
+.duo-kontakt{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);
+  align-items:baseline;padding-top:var(--space-4);border-top:1px solid var(--line)}
+.duo-kontakt .lbl{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}
+.duo-kontakt a{font-weight:600;color:var(--ink)}
+.duo-kontakt a:hover{color:var(--accent-d)}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+
+/* --- ROLKI (pion 9:16) --- */
+.rolki-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:var(--space-8)}
+.rolka{position:relative;margin:0;aspect-ratio:9/16;border-radius:16px;overflow:hidden;
+  background:var(--paper-2);border:1px solid var(--line)}
+.rolka video{width:100%;height:100%;object-fit:cover;display:block;background:var(--paper-2)}
+.rl-snd{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.35);
+  background:rgba(20,17,9,.55);color:#fff;backdrop-filter:blur(6px);
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.rl-snd:hover{background:rgba(20,17,9,.8);transform:translateY(-2px)}
+.rl-snd .ic-snd{display:none}
+.rl-snd[aria-pressed="true"] .ic-mute{display:none}
+.rl-snd[aria-pressed="true"] .ic-snd{display:block}
+@media(max-width:760px){
+  /* trzy pionowe filmy jeden pod drugim to ekran na cztery przewinięcia —
+     na telefonie jadą poziomo, ze snapem, tak jak rolki w aplikacji */
+  .rolki-grid{display:flex;gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;padding-bottom:var(--space-3);
+    margin-inline:calc(50% - 50vw);padding-inline:max(4vw,calc(50vw - 50%))}
+  .rolki-grid::-webkit-scrollbar{display:none}
+  .rolka{flex:0 0 72%;scroll-snap-align:center}
+}
+
+/* --- CENNIK: lista „nazwa … cena" --- */
+.pcen{display:grid;gap:clamp(2rem,4vw,3.5rem);margin-top:var(--space-8)}
+.pcen-blok{min-width:0;border-top:2px solid var(--accent);padding-top:var(--space-5)}
+/* min-width:0 - bez tego element siatki nie schodzi poniżej szerokości tabeli
+   i cała strona dostaje poziome przewijanie na telefonie. */
+.pcen-h{font-family:var(--font-display);font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);
+  letter-spacing:-.01em;line-height:1.15}
+.pcen-kto{display:block;font-family:var(--font-body);font-size:.74rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d);margin-bottom:var(--space-2)}
+.pcen-blok>p{color:var(--ink-soft);font-size:var(--text-base);margin-top:var(--space-3)}
+.pcen-list{margin-top:var(--space-6);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(2rem,4vw,4rem)}
+.pcen-row{display:flex;align-items:baseline;gap:var(--space-3);
+  padding-block:var(--space-3);border-bottom:1px solid var(--line)}
+.pcen-row dt{flex:0 1 auto;color:var(--ink-soft)}
+.pcen-row::after{content:"";flex:1 1 auto;height:0;border-bottom:1px dotted var(--line);transform:translateY(-.3em);order:1}
+.pcen-row dd{order:2;flex:0 0 auto;font-weight:600;color:var(--ink);white-space:nowrap;margin:0}
+.pcen-note{margin-top:var(--space-5);font-size:var(--text-sm);color:var(--muted);font-style:italic;max-width:60ch}
+@media(max-width:760px){.pcen-list{grid-template-columns:1fr}}
+
+/* --- TABELA metod stylizacji rzęs (jedyna siatka w cenniku) --- */
+.tab-wrap{margin-top:var(--space-6);overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tab-cen{width:100%;border-collapse:collapse;min-width:34rem;font-size:var(--text-sm)}
+.tab-cen th,.tab-cen td{padding:var(--space-3) var(--space-4);text-align:center;white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+.tab-cen thead th{background:var(--paper-2);font-family:var(--font-body);font-weight:700;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.tab-cen tbody th{text-align:left;font-weight:600;color:var(--ink-soft)}
+.tab-cen tbody tr:last-child th,.tab-cen tbody tr:last-child td{border-bottom:0}
+.tab-cen td{font-weight:600;color:var(--ink)}
+
+/* --- SZKOLENIA --- */
+.szk{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3.5vw,3rem);margin-top:var(--space-8)}
+.szk-card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:clamp(1.5rem,3vw,2.4rem)}
+.szk-poziom{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d)}
+.szk-card h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem);
+  letter-spacing:-.01em;line-height:1.15;margin:var(--space-2) 0 var(--space-3)}
+.szk-card>p{color:var(--ink-soft);font-size:var(--text-base);line-height:1.6}
+.szk-meta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin:var(--space-5) 0}
+.szk-meta span{font-size:var(--text-sm);font-weight:600;color:var(--ink);
+  padding:var(--space-2) var(--space-4);border:1px solid var(--line);border-radius:999px;background:var(--paper-2)}
+.szk-prog{list-style:none;display:flex;flex-direction:column;gap:var(--space-2);
+  padding-top:var(--space-5);border-top:1px solid var(--line)}
+.szk-prog li{position:relative;padding-left:var(--space-5);color:var(--ink-soft);font-size:var(--text-base);line-height:1.55}
+.szk-prog li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:1px;background:var(--accent)}
+.szk-prog li.szk-bonus{color:var(--ink);font-weight:600}
+.szk-prog li.szk-bonus::before{background:var(--ink)}
+.szk-card .btn{margin-top:var(--space-6);align-self:flex-start}
+@media(max-width:820px){.szk{grid-template-columns:1fr}}
+
+/* „w cenie szkolenia" — wspólne dla obu, więc raz, w dwóch kolumnach */
+.wcenie{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-3) clamp(2rem,4vw,4rem);margin-top:var(--space-7)}
+.wcenie li{position:relative;padding-left:var(--space-6);color:var(--ink-soft);font-size:var(--text-base)}
+.wcenie li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:7px;
+  border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(-45deg)}
+@media(max-width:680px){.wcenie{grid-template-columns:1fr}}
+.pcen-blok .cennik{margin:var(--space-5) 0 0;max-width:none}
+.pcen-blok .cennik-row:first-child{border-top:0}
+@media(max-width:680px){.menu-cats{grid-template-columns:1fr}}

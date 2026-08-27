@@ -757,3 +757,44 @@
 
 /* === licznik otwarć demo (buy-signal) + geo === */
 (function(){try{if(String(location.protocol).indexOf('http')!==0)return;try{if(/[?&#]team=1/.test(location.search+location.hash)){localStorage.setItem('nb_team','1');}}catch(e){}try{if(localStorage.getItem('nb_team')==='1')return;}catch(e){}if((document.referrer||'').indexOf('crm-newbeginning')>-1)return;try{if(navigator.webdriver)return;}catch(e){}try{if(/^https?:\/\/(kris20032|impulseo-pl)\.github\.io\/?$/i.test(document.referrer||''))return;}catch(e){}if(sessionStorage.getItem('_dv'))return;sessionStorage.setItem('_dv','1');var seg=(location.pathname.split('/').filter(Boolean)[0])||'';var base=location.origin+(seg?('/'+seg):'');var ua='';try{ua=(navigator.userAgent||'').slice(0,300);}catch(e){}var EP='https://zngfubfinbojfgaxdrbf.supabase.co/rest/v1/demo_views';var KEY='sb_publishable_MWwoyGlSCWnJ4awtOPF0ow_ZVS0Y8qK';function send(g){try{fetch(EP,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Prefer':'return=minimal'},body:JSON.stringify({demo_url:base,page:location.pathname,referrer:(document.referrer||null),user_agent:(ua||null),ip:(g&&g.ip)||null,country:(g&&g.cc)||null,city:(g&&g.city)||null})}).catch(function(){});}catch(e){}}var done=false;function once(g){if(done)return;done=true;send(g);}try{var t=setTimeout(function(){once(null);},1500);fetch('https://ipwho.is/?fields=ip,success,country_code,city',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){clearTimeout(t);once(d&&d.success!==false?{ip:d.ip,cc:d.country_code,city:d.city}:null);}).catch(function(){clearTimeout(t);once(null);});}catch(e){once(null);}}catch(e){}})();
+
+/* ---------- ROLKI: pionowe wideo z Instagrama ----------
+   Grają bez dźwięku, kiedy wjadą w kadr - tak jak rolki w aplikacji. Dźwięk
+   włącza dopiero klik w głośnik: autoplay z dźwiękiem przeglądarki blokują,
+   a film, który sam zaczyna mówić, wygania z podstrony. Dźwięk ma naraz
+   tylko jedna rolka. */
+(function () {
+  var filmy = Array.prototype.slice.call(document.querySelectorAll('.rolka video'));
+  if (!filmy.length) return;
+
+  var graj = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var spokoj = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (spokoj || !('IntersectionObserver' in window)) {
+    filmy.forEach(function (v) { v.setAttribute('controls', ''); v.preload = 'metadata'; });
+  } else {
+    var io = new IntersectionObserver(function (wpisy) {
+      wpisy.forEach(function (w) {
+        if (w.isIntersecting) graj(w.target); else w.target.pause();
+      });
+    }, { threshold: 0.4 });
+    filmy.forEach(function (v) { io.observe(v); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.rl-snd'), function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.parentNode.querySelector('video');
+      var wlaczamy = v.muted;
+      if (wlaczamy) {
+        filmy.forEach(function (inny) { if (inny !== v) inny.muted = true; });
+        Array.prototype.forEach.call(document.querySelectorAll('.rl-snd'), function (b) {
+          if (b !== btn) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Włącz dźwięk'); }
+        });
+      }
+      v.muted = !wlaczamy;
+      btn.setAttribute('aria-pressed', wlaczamy ? 'true' : 'false');
+      btn.setAttribute('aria-label', wlaczamy ? 'Wycisz' : 'Włącz dźwięk');
+      if (wlaczamy) graj(v);
+    });
+  });
+})();
