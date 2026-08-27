@@ -1912,3 +1912,17 @@ footer{view-transition-name:mt-foot}
 .pcen-blok .cennik{margin:var(--space-5) 0 0;max-width:none}
 .pcen-blok .cennik-row:first-child{border-top:0}
 @media(max-width:680px){.menu-cats{grid-template-columns:1fr}}
+
+/* --- PAGEHEAD BEZ ZDJĘCIA (27.08.2026) --------------------------------------
+   Na wszystkich podstronach w nagłówku siedziało zdjęcie oka — ta sama makro-rzęsa
+   pięć razy pod rząd. Klientka ma dosłać kadry tematyczne pod każdą podstronę
+   (gabinet, szkolenie, wejście), więc do czasu ich dostarczenia stoi tu ramka
+   z informacją, czego brakuje. Ten sam język wizualny co placeholdery przy osobach. */
+.pagehead-soft .ph-fig.brak{display:grid;place-items:center;text-align:center;
+  padding:var(--space-6);background:var(--paper-2);box-shadow:none;
+  border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.pagehead-soft .ph-fig.brak svg{display:block;color:var(--accent);opacity:.5;margin:0 auto var(--space-4)}
+.pagehead-soft .ph-fig.brak b{display:block;font-family:var(--font-display);font-weight:500;
+  font-size:1.06rem;color:var(--ink-soft);margin-bottom:var(--space-2)}
+.pagehead-soft .ph-fig.brak span{display:block;font-size:var(--text-sm);color:var(--muted);
+  line-height:1.55;max-width:30ch;margin-inline:auto}
